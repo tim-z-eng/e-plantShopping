@@ -271,6 +271,8 @@ function ProductList({ onHomeClick }) {
 
     const calculateTotalQuantity = () => { return cartItems ? cartItems.reduce((total, item) => total + item.quantity, 0) : 0; };
 
+    const isInCart = (plantName) => cartItems.some((item) => item.name === plantName);
+
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -314,8 +316,11 @@ function ProductList({ onHomeClick }) {
                                         <div className='product-title'>{plant.name}</div>
                                         <div className='product-title'>{plant.description}</div>
                                         <div className='product-cost'>{plant.cost}</div>
-                                        <button className='product-button' onClick={()=>handleAddToCart(plant)}>
-                                            Add to Cart
+                                        <button 
+                                        className='product-button' 
+                                        disabled={isInCart(plant.name)}
+                                        onClick={()=>handleAddToCart(plant)}>
+                                            {isInCart(plant.name) ? 'Added to Cart' : 'Add to Cart'}
                                         </button>
                                     </div>
                                 ))}

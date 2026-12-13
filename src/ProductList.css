@@ -107,6 +107,12 @@ body {
     margin-top: 10px;
 }
 
+.product-button:disabled {
+    background-color: #d1d5db;
+    color: #374151;
+    cursor: not-allowed;
+}
+
 .product-button:hover {
     background-color: #c0392b;
 }
